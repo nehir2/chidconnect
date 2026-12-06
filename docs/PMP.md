@@ -91,7 +91,7 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 
 **Jira board screenshot:**
 
-_(Sprint 3 board, 07.12.2026)_
+![Jira board – Sprint 3, 07.12.2026](img/jira-sprint-3.png)
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
@@ -122,7 +122,9 @@ _(Sprint 3 board, 07.12.2026)_
 
 **Jira board screenshot:**
 
-_(Jira board at Release v1.0)_
+![Jira board – Sprint 3, 07.12.2026](img/jira-sprint-3.png)
+
+_The screenshot is replaced with the board at Release v1.0 when v1.0 is tagged._
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
