@@ -2,12 +2,12 @@
 
 | Section | Content | Required by |
 |---|---|---|
-| PMP-1 | Project, Jira setup, team and roles | Week 6 |
+| PMP-1 | Project, Jira setup, team and roles | Weeks 4–5 |
 | PMP-2 | Work packages (epics) and sprint plan | Week 6 |
-| PMP-3 | Progress review: mid-term (v0.1) | Mid-term evaluation (Week 8 / 9) |
-| PMP-4 | Progress review: v0.2 | Week 10 |
-| PMP-5 | Progress review: final (v1.0) | Final evaluation |
-| PMP-6 | Retrospective | Final evaluation |
+| PMP-3 | Progress review: mid-term (v0.1) | Week 7 |
+| PMP-4 | Progress review: v0.2 | Week 8 |
+| PMP-5 | Progress review: final (v1.0) | Week 10 |
+| PMP-6 | Retrospective | Week 11 |
 
 ---
 
@@ -62,6 +62,7 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 **Jira board screenshot:**
  
 <img width="3024" height="1964" alt="image" src="https://github.com/user-attachments/assets/631356d8-24ea-43c1-b171-35c4ac294916" />
+
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
 | M1 – Login and roles | Done (Sprint 2) | Done: users, login API and auth middleware (SCRUM-40), login page and role routing (SCRUM-42) |
@@ -70,7 +71,7 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 | M4 – Tasks | Done (Sprint 2) | Done: assigning a task, child marks it done, assigner's and parent's task lists, with tests (SCRUM-54 to SCRUM-57) |
 | M5 – Specialist entries | Sprint 3 | Not started |
 | M6 – Documents | Sprint 3 | Not started |
-| M7 – Weekly statistics | Sprint 3 | Done: weekly completion rate in total and per development area (SCRUM-16), pulled forward from Sprint 3 |
+| M7 – Weekly statistics | Sprint 3 | Done: weekly completion rate in total and per development area (PR #9, epic SCRUM-17), pulled forward from Sprint 3 |
 | M8 – Role-based AI summary | AI module skeleton (Sprint 1), rest in Sprint 3 | In progress: AI module with mock mode, per-role prompts and tests (SCRUM-38); the summary endpoint and the real provider call are not built yet |
 | SRS and DESIGN (documents) | First versions (Sprint 1) | Done: first versions of the SRS and the SDD; both are updated as modules are built |
 | First end-to-end test in CI | Sprint 2 | Done: Playwright tests for the weekly schedule run in GitHub Actions (SCRUM-52) |
@@ -81,33 +82,78 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 - M7 (weekly statistics) was pulled forward from Sprint 3 and is already done.
 - The AI provider (Gemini API or GitHub Models) is not chosen yet. The decision is made at the Sprint 3 planning; until then the AI module runs in mock mode.
 - Release v0.1 was tagged on 22 November, before the M3 weekly schedule page and the first end-to-end test were merged. Both are included in the next release.
+
 ---
 
 ## PMP-4. Progress Review: v0.2
 
+**Status date:** 07.12.2026 – start of Sprint 3. Release v0.2 is planned for 13.12.2026.
+
 **Jira board screenshot:**
+
+_(Sprint 3 board, 07.12.2026)_
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
-| | | |
+| M1 – Login and roles | Done in v0.1; end-to-end test | Done: 5 tasks (SCRUM-39 to SCRUM-43); end-to-end tests for login, role routing and logout (SCRUM-59) |
+| M2 – Linking specialists | Done in v0.1; end-to-end test for Flow 2 | Done: 4 tasks (SCRUM-44 to SCRUM-47); end-to-end test for Flow 2 – parent unlinks a specialist (SCRUM-59) |
+| M3 – Weekly schedule | Done in v0.1 | Done: 4 tasks (SCRUM-48 to SCRUM-51); weekly schedule page and end-to-end tests (SCRUM-52) |
+| M4 – Tasks | Done in v0.1; end-to-end test for Flow 1 | Done: 9 tasks (SCRUM-31 to SCRUM-35, SCRUM-54 to SCRUM-57). End-to-end test for Flow 1 planned in Sprint 3 (SCRUM-74) |
+| M5 – Specialist entries | Sprint 3 | Not started: API, page, tests (SCRUM-63 to SCRUM-65) |
+| M6 – Documents | Sprint 3 | Not started: API, page, tests (SCRUM-66 to SCRUM-68) |
+| M7 – Weekly statistics | Sprint 3 | Done ahead of plan (PR #9); end-to-end tests (SCRUM-59) |
+| M8 – Role-based AI summary | Sprint 3 | In progress: AI module with mock mode (SCRUM-38). Provider choice, summary API, summary screen and tests, including Flow 3, planned (SCRUM-71 to SCRUM-74) |
+| SRS and DESIGN (documents) | Final versions (Week 10) | In progress: first versions done; final versions planned in Sprint 3 (SCRUM-69, SCRUM-75) |
+| End-to-end tests for the 3 critical flows | Week 10 | In progress: Flow 2 done (SCRUM-59); Flow 1 and Flow 3 planned (SCRUM-74) |
 
 **Changes to the plan (if any):**
+
+- The course schedule was updated: the final evaluation is on 21.12.2026, and PMP-4, PMP-5 and PMP-6 are due in weeks 8, 10 and 11.
+- Sprint 2 ran until 23.11.2026. Between the mid-term evaluation and 06.12.2026 no development work was done, so the Week 10 deliverables (v0.2, final SRS and SDD) moved into Sprint 3.
+- Sprint 1 and Sprint 2 were closed on 06.12.2026. Sprint 3 runs from 07.12 to 13.12.2026; its goal is to catch up with weeks 10–11: Release v0.2 (M1–M8), end-to-end tests for the critical flows, final SRS and SDD, PMP-4 to PMP-6. Sprint 4 (14.12 – 20.12.2026) ends with Release v1.0.
+- The tasks of M5, M6 and M8 were created at the Sprint 3 planning, together with tasks for the final documents, the releases and PMP-4 to PMP-6.
+- M5 is scheduled first in Sprint 3 because the M8 summary uses the specialist entries.
 
 ---
 
 ## PMP-5. Progress Review: Final (v1.0)
 
+**Status date:** 07.12.2026. This review is updated when Release v1.0 is tagged (planned 20.12.2026).
+
 **Jira board screenshot:**
+
+_(Jira board at Release v1.0)_
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
-| | | |
+| M1 – Login and roles | Done, with an end-to-end test | Done |
+| M2 – Linking specialists | Done, with an end-to-end test | Done |
+| M3 – Weekly schedule | Done, with an end-to-end test | Done |
+| M4 – Tasks | Done, with an end-to-end test | Implementation done; end-to-end test (Flow 1) in Sprint 3 |
+| M5 – Specialist entries | Done, with an end-to-end test | Not started (Sprint 3) |
+| M6 – Documents | Done, with an end-to-end test | Not started (Sprint 3) |
+| M7 – Weekly statistics | Done, with an end-to-end test | Done |
+| M8 – Role-based AI summary | Done, with an end-to-end test (Flow 3) | In progress (Sprint 3) |
+| SRS and DESIGN (documents) | Final versions | In progress (Sprint 3) |
+| Releases | v0.0, v0.1, v0.2, v1.0 | v0.0 (03.11.2026) and v0.1 (22.11.2026) done; v0.2 planned 13.12.2026, v1.0 planned 20.12.2026 |
 
 **Changes to the plan (if any):**
+
+- The plan for Sprint 4 (14.12 – 20.12.2026) is fixes, an end-to-end test for each of M1–M8, Release v1.0 and the final peer review. The final evaluation is on 21.12.2026 in the lab.
 
 ---
 
 ## PMP-6. Retrospective
 
 - What worked well in using Jira:
+  - One epic per module with a named owner made it clear who was responsible for what, and the board showed at a glance which modules were done.
+  - Starting every commit and pull request title with the Jira key (SCRUM-xx) linked the code to the tasks, so progress could be checked in both tools.
+  - Pull requests with CI (backend tests, frontend build and, later, end-to-end tests) caught problems before they reached main.
+  - Building shared pieces first – the auth middleware and the linked-access check from M1 and M2 – let M3, M4 and M7 reuse them instead of writing their own access rules.
 - What we would do differently:
+  - Keep the Jira board up to date continuously: statuses were sometimes updated days after the work, and Sprint 1 and Sprint 2 were closed late, on 06.12.2026.
+  - Work at a steady weekly pace. There was a two-week gap after the mid-term evaluation, which pushed the Week 10 deliverables into Week 11.
+  - Never push directly to main. One direct upload overwrote the weekly statistics screen, and the fix needed an extra pull request.
+  - Wait for all CI checks to pass before merging a pull request.
+  - Create the tasks of every module at the sprint planning; M7 was built without its own Jira tasks.
+  - Choose external services, such as the AI provider, early instead of postponing the decision.
