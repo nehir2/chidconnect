@@ -18,6 +18,9 @@ export default defineConfig({
       // The seed script resets the database to the demo data before every run.
       command: 'npm run seed && npm start',
       cwd: '../backend',
+      // The AI summary (M8) uses canned text: no API key, no real model call.
+      // Set here, it wins over AI_MODE in backend/.env.
+      env: { AI_MODE: 'mock' },
       // 401 counts as "up": the endpoint needs a token, so it answers 401 once the server runs.
       url: 'http://localhost:4000/api/auth/me',
       reuseExistingServer: !process.env.CI,
