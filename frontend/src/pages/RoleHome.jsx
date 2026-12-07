@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AiSummaryCard from './AiSummaryCard.jsx'
 import AssignedTasks from './AssignedTasks.jsx'
 import AssignTaskForm from './AssignTaskForm.jsx'
 import LinkedSpecialists from './LinkedSpecialists.jsx'
@@ -11,6 +12,7 @@ import WeeklyStatsCard from './WeeklyStatsCard.jsx'
 // M2 adds linked specialists (parent) and linked children (specialist).
 // M3 adds the weekly schedule; M4 adds task assignment, the child's own task list, and the assigner's status list.
 // M7 adds the weekly statistics card (parent and specialist only, never the child).
+// M8 adds the AI weekly summary card, again for the parent and specialist only.
 
 // One child's task list plus the form to assign them a new task.
 function ChildTasks({ child, token }) {
@@ -45,6 +47,9 @@ export function ParentHome({ user, token }) {
       {error && <p className="error">{error}</p>}
       {children.map((child) => (
         <WeeklyStatsCard key={child.id} child={child} token={token} />
+      ))}
+      {children.map((child) => (
+        <AiSummaryCard key={child.id} child={child} token={token} />
       ))}
       {children.map((child) => (
         <LinkedSpecialists key={child.id} child={child} token={token} />
@@ -91,6 +96,9 @@ export function SpecialistHome({ user, token }) {
       )}
       {children.map((child) => (
         <WeeklyStatsCard key={child.id} child={child} token={token} />
+      ))}
+      {children.map((child) => (
+        <AiSummaryCard key={child.id} child={child} token={token} />
       ))}
 
       <h2 className="section-title">Weekly schedule</h2>

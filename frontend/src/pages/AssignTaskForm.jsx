@@ -39,7 +39,7 @@ function AssignTaskForm({ childId, token, onAssigned }) {
   }
 
   return (
-    <form className="inline-form" onSubmit={handleSubmit}>
+    <form className="inline-form" onSubmit={handleSubmit} data-testid="assign-task-form">
       <h4>Assign a task</h4>
       <label>
         Title

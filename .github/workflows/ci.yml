@@ -4,6 +4,10 @@ on:
   pull_request:
     branches: [main]
 
+# The AI summary (M8) always runs in mock mode in CI: no API key, no real model call.
+env:
+  AI_MODE: mock
+
 jobs:
   backend:
     name: Backend tests
