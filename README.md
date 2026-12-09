@@ -88,6 +88,8 @@ cd backend
 npm test
 ```
 
+`npm test` also measures code coverage of `backend/src` and prints a table; the HTML report is written to `backend/coverage/lcov-report/index.html`. **Branch coverage is 84.5%** (09.12.2026). The run fails if branch coverage drops below **60%**, the v1.0 requirement, so CI checks it on every pull request.
+
 **End-to-end (Playwright)** – starts the seeded backend and the frontend by itself:
 
 ```bash

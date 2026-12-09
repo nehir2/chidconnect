@@ -24,6 +24,16 @@
     "setupFiles": [
       "<rootDir>/tests/setup.js"
     ],
-    "transform": {}
+    "transform": {},
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js",
+      "!src/seed.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 60
+      }
+    }
   }
 }
