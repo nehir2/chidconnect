@@ -66,3 +66,17 @@ db.exec(`
     end_time TEXT NOT NULL
   )
 `)
+
+// M5: a specialist's dated observation about one child. created_by is the
+// author (FR-M5-03); edited_at is set when the author changes the entry (FR-M5-02).
+db.exec(`
+  CREATE TABLE IF NOT EXISTS specialist_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_by INTEGER NOT NULL REFERENCES users(id),
+    entry_date TEXT NOT NULL,
+    content TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    edited_at TEXT
+  )
+`)

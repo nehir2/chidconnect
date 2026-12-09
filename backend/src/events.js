@@ -12,7 +12,7 @@ export class EventError extends Error {
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
 
-function parseDate(value) {
+export function parseDate(value) {
   if (!DATE_RE.test(value)) return null
   const date = new Date(`${value}T00:00:00Z`)
   // new Date() rolls 2026-02-31 over to March, so compare back to catch impossible dates.

@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import { aiRouter } from './routes/ai.js'
 import { authRouter } from './routes/auth.js'
+import { entriesRouter } from './routes/entries.js'
 import { eventsRouter } from './routes/events.js'
 import { linksRouter } from './routes/links.js'
 import { statsRouter } from './routes/stats.js'
@@ -17,5 +18,6 @@ app.use('/api/auth', authRouter)
 app.use('/api', linksRouter)
 app.use('/api', tasksRouter)
 app.use('/api', eventsRouter)
+app.use('/api', entriesRouter)
 app.use('/api', statsRouter)
 app.use('/api', aiRouter)
