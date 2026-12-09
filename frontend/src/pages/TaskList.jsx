@@ -39,7 +39,7 @@ function TaskList({ childId, token, canComplete = false }) {
   return (
     <ul className="task-list">
       {tasks.map((task) => (
-        <li key={task.id} className="task-card">
+        <li key={task.id} id={`task-${task.id}`} className="task-card">
           <div className="task-card-header">
             <h2>{task.title}</h2>
             <span className={`status status-${task.status}`}>{task.status}</span>

@@ -89,7 +89,7 @@ function WeeklySchedule({ childId, token, userId, canEdit = false }) {
             </h5>
             {day.events.length === 0 && <p className="muted small">No events</p>}
             {day.events.map((ev) => (
-              <div key={ev.id} className="event" data-testid="event">
+              <div key={ev.id} id={`event-${ev.id}`} className="event" data-testid="event">
                 <span className="muted small">
                   {ev.start_time}–{ev.end_time}
                 </span>

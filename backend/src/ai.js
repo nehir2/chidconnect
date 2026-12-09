@@ -1,86 +1,102 @@
 // FR-M8-06: every AI call in the app goes through this module — nothing else
-// talks to an AI provider directly. The provider is not chosen yet (SRS
-// constraint C-2: Gemini API or GitHub Models); until it is, `callProvider`
-// below is the only piece that needs a real implementation. Until then (and
-// always in tests and CI) the module runs in mock mode and needs no API key.
+// talks to an AI provider. The provider is the Google Gemini API (SRS C-2).
+//
+//   AI_MODE=mock    canned summary, no network, no key (tests and CI always use this)
+//   AI_MODE=gemini  real call; needs AI_API_KEY (backend/.env only, never Git — FR-M8-08)
+//   GEMINI_MODEL    optional model override
 
-// FR-M8-05: every prompt, whichever provider ends up sending it, carries this instruction.
-const SAFETY_INSTRUCTION =
-  "Summarize only the records provided below. Do not diagnose any condition, do not decide " +
-  "anything on the family's behalf, and do not suggest a treatment. Present this as a " +
-  'suggestion for a human to review, not as a conclusion.'
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models'
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
+const TIMEOUT_MS = 15_000
 
-// FR-M8-02: a different prompt for a parent and for a specialist reading the same records.
-export function buildPrompt(role, records) {
-  const audience =
-    role === 'specialist'
-      ? "a specialist (teacher, psychologist, doctor, special education teacher or coach) working with this child"
-      : "the child's parent"
+export const AI_LABEL = 'AI-generated'
 
-  const recordsText = records.length
-    ? records.map((r) => `- [${r.type}#${r.id}] ${r.date}: ${r.text}`).join('\n')
-    : '(no records for this week)'
+// FR-M8-05: part of every prompt, whichever role it is written for.
+const SAFETY_INSTRUCTION = [
+  'Use only the records given to you; do not invent facts.',
+  'Do not diagnose any condition, do not make decisions for the family or the specialist,',
+  'and do not suggest any treatment or therapy.',
+  'Write the summary as a suggestion for a human to review, not as a conclusion.',
+  'When you mention a record, cite it with its id in square brackets, e.g. [task#3].',
+].join(' ')
 
-  return [
-    `You are writing a short weekly summary for ${audience}.`,
-    SAFETY_INSTRUCTION,
-    "This week's records:",
-    recordsText,
-  ].join('\n\n')
+// FR-M8-02: a separate prompt for the parent and for the specialist.
+const ROLE_INSTRUCTIONS = {
+  parent:
+    "You write a short weekly summary of a child's week for the child's parent. " +
+    'Use plain, warm language without professional jargon, in at most two short paragraphs. ' +
+    'Say what happened this week, what was completed and what is still open.',
+  specialist:
+    'You write a short weekly summary of a child\'s week for a specialist (teacher, psychologist, ' +
+    'doctor, special education teacher or coach) who works with the child. ' +
+    'Be concise and factual, group the points by development area, and use at most six bullet points. ' +
+    'State observations only; leave every interpretation to the specialist.',
 }
 
-// AI_MODE=mock (set for every test run in tests/setup.js, and meant to stay set in CI)
-// skips the provider entirely. Without a real AI_API_KEY we also fall back to mock mode,
-// so the app never crashes just because no provider has been configured yet.
-function isMockMode() {
-  return process.env.AI_MODE === 'mock' || !process.env.AI_API_KEY
+export class AiError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.status = status
+  }
+}
+
+export function buildPrompt(role, records) {
+  const lines = records.map((r) => `- [${r.type}#${r.id}] ${r.date}: ${r.title}${r.details ? ` — ${r.details}` : ''}`)
+  return {
+    system: `${ROLE_INSTRUCTIONS[role] ?? ROLE_INSTRUCTIONS.parent}\n\n${SAFETY_INSTRUCTION}`,
+    user: `Records of this week:\n${lines.join('\n')}`,
+  }
 }
 
 function mockSummary(role, records) {
-  if (records.length === 0) {
-    return `No records were logged this week, so there is no summary for ${role === 'specialist' ? 'this specialist' : 'the parent'} yet.`
-  }
-  const areas = [...new Set(records.map((r) => r.area).filter(Boolean))]
-  const areaText = areas.length ? ` touching ${areas.join(', ')}` : ''
+  const count = (type) => records.filter((r) => r.type === type).length
   return (
-    `[mock summary for ${role}] This week has ${records.length} record(s)${areaText}. ` +
-    'This is a suggestion only, not a diagnosis or a treatment recommendation.'
+    `[Mock summary for the ${role}] This week has ${count('event')} event(s) and ${count('task')} task(s). ` +
+    'This text comes from the mock AI mode, not from a real model.'
   )
 }
 
-// The seam a real provider plugs into once one is chosen (C-2). Not implemented yet.
-async function callProvider(/* prompt */) {
-  throw new Error('No AI provider is configured (AI_MODE is not "mock" and no AI_API_KEY is set)')
-}
-
-// FR-M8-07: a provider failure becomes this error, not a crash; routes can
-// catch it and show a message while the rest of the app keeps working.
-export class AiError extends Error {
-  constructor(message) {
-    super(message)
-    this.status = 502
+async function callGemini({ system, user }) {
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL
+  const res = await fetch(`${GEMINI_URL}/${model}:generateContent`, {
+    method: 'POST',
+    // The key goes in a header, not the URL, so it never ends up in a logged URL.
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.AI_API_KEY },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: 'user', parts: [{ text: user }] }],
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '')
+    throw new Error(`Gemini answered HTTP ${res.status} ${detail.slice(0, 300)}`)
   }
+  const data = await res.json()
+  const text = (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim()
+  if (!text) throw new Error('Gemini returned no text')
+  return text
 }
 
-// FR-M8-01, FR-M8-03, FR-M8-04: `records` must already be filtered by the
-// caller to only what the requesting user is allowed to see.
+// FR-M8-03: `records` must already be limited to what the requesting user may see.
+// Returns { label, text, sources }; sources are what the UI links to (FR-M8-04).
 export async function generateWeeklySummary({ role, records }) {
-  const prompt = buildPrompt(role, records)
+  const sources = records.map(({ type, id, date, title }) => ({ type, id, date, title }))
+  const result = (text) => ({ label: AI_LABEL, text, sources })
 
-  let text
-  if (isMockMode()) {
-    text = mockSummary(role, records)
-  } else {
-    try {
-      text = await callProvider(prompt)
-    } catch {
-      throw new AiError('The AI summary is not available right now. Please try again later.')
-    }
+  // Nothing to summarize: answer without calling a model, so it cannot invent anything.
+  if (records.length === 0) return result('Nothing was recorded for this week, so there is nothing to summarize.')
+
+  if (process.env.AI_MODE === 'mock') return result(mockSummary(role, records))
+
+  // FR-M8-07: no key or a failing provider becomes an AiError, never a crash.
+  if (!process.env.AI_API_KEY) {
+    throw new AiError(503, 'The AI summary is not set up on this server yet (no AI_API_KEY).')
   }
-
-  return {
-    label: 'AI-generated',
-    text,
-    sourceRecordIds: records.map((r) => `${r.type}#${r.id}`),
+  try {
+    return result(await callGemini(buildPrompt(role, records)))
+  } catch (err) {
+    console.error(`[ai] Gemini request failed: ${err.message}`)
+    throw new AiError(502, 'The AI summary is not available right now. Please try again later.')
   }
 }

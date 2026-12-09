@@ -36,7 +36,8 @@ function RateBar({ label, done, due, rate }) {
 
 // M7: weekly completion rate for one child, in total and per development area.
 // Shown to the parent and linked specialists only (FR-M7-05).
-function WeeklyStatsCard({ child, token }) {
+// refreshKey changes when a task is assigned on the same page, so the rate is fetched again without a reload.
+function WeeklyStatsCard({ child, token, refreshKey = 0 }) {
   const [day, setDay] = useState(todayIso)
   const [stats, setStats] = useState(null)
   const [error, setError] = useState(null)
@@ -56,7 +57,7 @@ function WeeklyStatsCard({ child, token }) {
     return () => {
       cancelled = true
     }
-  }, [child.id, token, day])
+  }, [child.id, token, day, refreshKey])
 
   return (
     <div className="panel" data-testid="weekly-stats">
