@@ -77,7 +77,7 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1â
 | First end-to-end test in CI | Sprint 2 | Done: Playwright tests for the weekly schedule run in GitHub Actions (SCRUM-52) |
  
 **Changes to the plan (if any):**
- 
+
 - M3 and the first Playwright test were planned for Week 7 and were completed on 22 November, at the end of Week 8.
 - M7 (weekly statistics) was pulled forward from Sprint 3 and is already done.
 - The AI provider (Gemini API or GitHub Models) is not chosen yet. The decision is made at the Sprint 3 planning; until then the AI module runs in mock mode.
