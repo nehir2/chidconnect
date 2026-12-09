@@ -15,13 +15,21 @@ import WeeklyStatsCard from './WeeklyStatsCard.jsx'
 // M8 adds the AI weekly summary card, again for the parent and specialist only.
 
 // One child's task list plus the form to assign them a new task.
-function ChildTasks({ child, token }) {
+// onAssigned tells the home screen, so the statistics card and "Tasks I've assigned" refresh too.
+function ChildTasks({ child, token, onAssigned }) {
   const [refreshKey, setRefreshKey] = useState(0)
   return (
     <div className="panel">
       <h3>Tasks for {child.name}</h3>
       <TaskList key={refreshKey} childId={child.id} token={token} />
-      <AssignTaskForm childId={child.id} token={token} onAssigned={() => setRefreshKey((k) => k + 1)} />
+      <AssignTaskForm
+        childId={child.id}
+        token={token}
+        onAssigned={() => {
+          setRefreshKey((k) => k + 1)
+          onAssigned?.()
+        }}
+      />
     </div>
   )
 }
@@ -38,6 +46,8 @@ function ChildSchedule({ child, user, token }) {
 
 export function ParentHome({ user, token }) {
   const { children, loading, error } = useMyChildren(token)
+  const [tasksVersion, setTasksVersion] = useState(0)
+  const tasksChanged = () => setTasksVersion((v) => v + 1)
   return (
     <section data-testid="parent-home">
       <p className="subtitle">Parent dashboard</p>
@@ -46,7 +56,7 @@ export function ParentHome({ user, token }) {
       {loading && <p>Loading…</p>}
       {error && <p className="error">{error}</p>}
       {children.map((child) => (
-        <WeeklyStatsCard key={child.id} child={child} token={token} />
+        <WeeklyStatsCard key={child.id} child={child} token={token} refreshKey={tasksVersion} />
       ))}
       {children.map((child) => (
         <AiSummaryCard key={child.id} child={child} token={token} />
@@ -62,17 +72,19 @@ export function ParentHome({ user, token }) {
 
       <h2 className="section-title">Tasks</h2>
       {children.map((child) => (
-        <ChildTasks key={child.id} child={child} token={token} />
+        <ChildTasks key={child.id} child={child} token={token} onAssigned={tasksChanged} />
       ))}
 
       <h2 className="section-title">Tasks I've assigned</h2>
-      <AssignedTasks token={token} />
+      <AssignedTasks key={tasksVersion} token={token} />
     </section>
   )
 }
 
 export function SpecialistHome({ user, token }) {
   const { children, loading, error } = useMyChildren(token)
+  const [tasksVersion, setTasksVersion] = useState(0)
+  const tasksChanged = () => setTasksVersion((v) => v + 1)
   return (
     <section data-testid="specialist-home">
       <p className="subtitle">Specialist home</p>
@@ -95,7 +107,7 @@ export function SpecialistHome({ user, token }) {
         </ul>
       )}
       {children.map((child) => (
-        <WeeklyStatsCard key={child.id} child={child} token={token} />
+        <WeeklyStatsCard key={child.id} child={child} token={token} refreshKey={tasksVersion} />
       ))}
       {children.map((child) => (
         <AiSummaryCard key={child.id} child={child} token={token} />
@@ -108,11 +120,11 @@ export function SpecialistHome({ user, token }) {
 
       <h2 className="section-title">Tasks</h2>
       {children.map((child) => (
-        <ChildTasks key={child.id} child={child} token={token} />
+        <ChildTasks key={child.id} child={child} token={token} onAssigned={tasksChanged} />
       ))}
 
       <h2 className="section-title">Tasks I've assigned</h2>
-      <AssignedTasks token={token} />
+      <AssignedTasks key={tasksVersion} token={token} />
     </section>
   )
 }

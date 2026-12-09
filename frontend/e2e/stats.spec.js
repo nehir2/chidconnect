@@ -63,3 +63,20 @@ test('M7: when the child completes a task due this week, the rate goes up', asyn
     .toBe(before.done + 1)
   expect((await readTotal(page)).due).toBe(before.due)
 })
+
+test('M7: assigning a task due this week updates the rate and the assigned list without a reload', async ({
+  page,
+}) => {
+  await login(page, USERS.parent)
+  const before = await readTotal(page)
+
+  const title = `Stats refresh check ${Date.now()}`
+  const form = page.getByTestId('assign-task-form')
+  await form.getByLabel('Title').fill(title)
+  await form.getByLabel('Due date').fill(new Date().toISOString().slice(0, 10))
+  await form.getByRole('button', { name: 'Assign task' }).click()
+
+  // No page.reload(): the card and the list refresh by themselves.
+  await expect.poll(async () => (await readTotal(page)).due).toBe(before.due + 1)
+  await expect(page.getByTestId('assigned-tasks')).toContainText(title)
+})
