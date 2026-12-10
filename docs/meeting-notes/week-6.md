@@ -14,7 +14,7 @@
 | | |
 |---|---|
 | **Date** | 08.11.2026 |
-| **Format** | <in person or online> |
+| **Format** | <online> |
 | **Team** | Sıla Yıldız, Nehir Arseven, Yiğit Zümbüloğlu |
 
 ### Agenda
