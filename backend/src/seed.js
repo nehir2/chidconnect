@@ -7,6 +7,7 @@ export const SEED_PASSWORD = 'Password123!'
 
 db.exec('DELETE FROM events')
 db.exec('DELETE FROM specialist_entries')
+db.exec('DELETE FROM documents')
 db.exec('DELETE FROM specialist_links')
 db.exec('DELETE FROM tasks')
 db.exec('DELETE FROM users')

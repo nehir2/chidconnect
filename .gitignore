@@ -8,6 +8,8 @@ coverage/
 
 # SQLite database
 backend/data/
+# Uploaded documents (M6)
+backend/uploads/
 
 # Env files
 .env

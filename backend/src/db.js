@@ -80,3 +80,18 @@ db.exec(`
     edited_at TEXT
   )
 `)
+
+// M6: a document (PDF, JPEG or PNG) uploaded for one child. The file itself lives in
+// backend/uploads/ under stored_name and is served only through the download
+// endpoint, after the access check (FR-M6-04).
+db.exec(`
+  CREATE TABLE IF NOT EXISTS documents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    uploaded_by INTEGER NOT NULL REFERENCES users(id),
+    name TEXT NOT NULL,
+    file_type TEXT NOT NULL CHECK (file_type IN ('pdf', 'jpeg', 'png')),
+    stored_name TEXT NOT NULL,
+    uploaded_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )
+`)
