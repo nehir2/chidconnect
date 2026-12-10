@@ -14,7 +14,7 @@ Parents and specialists (teachers, psychologists, doctors, coaches) share one we
 | M2 – Linking specialists | A parent links or unlinks a registered specialist; every request about a child checks the current link | Sıla Yıldız | Done |
 | M3 – Weekly schedule | Parents and linked specialists add, edit and delete events; the child sees the week read-only | Nehir Arseven | Done |
 | M4 – Tasks | Parents and specialists assign tasks; the child marks them done; the assigner sees each status | Yiğit Zümbüloğlu | Done |
-| M5 – Specialist entries | Specialists record observations about the child | Nehir Arseven | In progress |
+| M5 – Specialist entries | A linked specialist adds, edits and lists dated observations about the child; the parent reads them; the child never sees them | Nehir Arseven | Done |
 | M6 – Documents | Reports and forms uploaded to the child's profile | Nehir Arseven | In progress |
 | M7 – Weekly statistics | Completion rate in total and per development area; parent and specialists only | Sıla Yıldız | Done |
 | M8 – Role-based AI summary | Weekly summary written for the parent or the specialist by the Gemini API, labelled AI-generated, with links to its source records; no diagnosis or treatment | Yiğit Zümbüloğlu | Done (events and tasks; M5 entries join once M5 is done) |
@@ -106,6 +106,7 @@ Playwright starts the backend with `AI_MODE=mock`. Locally it reuses a backend t
 | `frontend/e2e/linking.spec.js` | M2: Flow 2 – link a specialist, specialist sees the child, unlink, access is gone; unregistered email |
 | `frontend/e2e/weekly-schedule.spec.js` | M3: add an event, time validation, child's read-only week |
 | `frontend/e2e/tasks.spec.js` | M4: Flow 1 – specialist assigns a task, child marks it done, specialist sees "done"; parent sees all tasks; child cannot assign |
+| `frontend/e2e/entries.spec.js` | M5: a specialist adds an observation and can edit it, the parent reads it read-only, the child sees nothing |
 | `frontend/e2e/stats.spec.js` | M7: who sees the statistics, empty week, rate goes up when the child completes a task |
 | `frontend/e2e/ai-summary.spec.js` | M8: "AI-generated" summary with source links for the parent and the specialist, no card for the child, error message when the summary is unavailable |
 
