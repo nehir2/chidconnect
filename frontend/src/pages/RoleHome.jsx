@@ -2,6 +2,8 @@ import { useState } from 'react'
 import AiSummaryCard from './AiSummaryCard.jsx'
 import AssignedTasks from './AssignedTasks.jsx'
 import AssignTaskForm from './AssignTaskForm.jsx'
+import DocumentList from './DocumentList.jsx'
+import DocumentUpload from './DocumentUpload.jsx'
 import EntryForm from './EntryForm.jsx'
 import EntryList from './EntryList.jsx'
 import LinkedSpecialists from './LinkedSpecialists.jsx'
@@ -16,6 +18,7 @@ import WeeklyStatsCard from './WeeklyStatsCard.jsx'
 // M7 adds the weekly statistics card (parent and specialist only, never the child).
 // M8 adds the AI weekly summary card, again for the parent and specialist only.
 // M5 adds the specialist observations: written by a linked specialist, read-only for the parent, never shown to the child.
+// M6 adds the documents: uploaded and downloaded by the parent and linked specialists, never shown to the child.
 // One child's task list plus the form to assign them a new task.
 // onAssigned tells the home screen, so the statistics card and "Tasks I've assigned" refresh too.
 function ChildTasks({ child, token, onAssigned }) {
@@ -65,6 +68,24 @@ function ChildEntries({ child, user, token, canAdd }) {
     </div>
   )
 }
+
+// One child's documents (M6). A parent and a linked specialist both upload and
+// download; the child never sees them (FR-M6-01, FR-M6-03, FR-M6-05).
+function ChildDocuments({ child, token }) {
+  const [refreshKey, setRefreshKey] = useState(0)
+  return (
+    <div className="panel">
+      <h3>Documents for {child.name}</h3>
+      <DocumentList key={refreshKey} childId={child.id} token={token} />
+      <DocumentUpload
+        childId={child.id}
+        token={token}
+        onUploaded={() => setRefreshKey((k) => k + 1)}
+      />
+    </div>
+  )
+}
+
 export function ParentHome({ user, token }) {
   const { children, loading, error } = useMyChildren(token)
   const [tasksVersion, setTasksVersion] = useState(0)
@@ -98,6 +119,10 @@ export function ParentHome({ user, token }) {
       <h2 className="section-title">Specialist observations</h2>
       {children.map((child) => (
         <ChildEntries key={child.id} child={child} user={user} token={token} />
+      ))}
+      <h2 className="section-title">Documents</h2>
+      {children.map((child) => (
+        <ChildDocuments key={child.id} child={child} token={token} />
       ))}
       <h2 className="section-title">Tasks I've assigned</h2>
       <AssignedTasks key={tasksVersion} token={token} />
@@ -149,6 +174,10 @@ export function SpecialistHome({ user, token }) {
       <h2 className="section-title">Observations</h2>
       {children.map((child) => (
         <ChildEntries key={child.id} child={child} user={user} token={token} canAdd />
+      ))}
+      <h2 className="section-title">Documents</h2>
+      {children.map((child) => (
+        <ChildDocuments key={child.id} child={child} token={token} />
       ))}
       <h2 className="section-title">Tasks I've assigned</h2>
       <AssignedTasks key={tasksVersion} token={token} />
