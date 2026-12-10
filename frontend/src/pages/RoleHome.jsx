@@ -2,6 +2,8 @@ import { useState } from 'react'
 import AiSummaryCard from './AiSummaryCard.jsx'
 import AssignedTasks from './AssignedTasks.jsx'
 import AssignTaskForm from './AssignTaskForm.jsx'
+import EntryForm from './EntryForm.jsx'
+import EntryList from './EntryList.jsx'
 import LinkedSpecialists from './LinkedSpecialists.jsx'
 import TaskList from './TaskList.jsx'
 import WeeklySchedule from './WeeklySchedule.jsx'
@@ -13,7 +15,7 @@ import WeeklyStatsCard from './WeeklyStatsCard.jsx'
 // M3 adds the weekly schedule; M4 adds task assignment, the child's own task list, and the assigner's status list.
 // M7 adds the weekly statistics card (parent and specialist only, never the child).
 // M8 adds the AI weekly summary card, again for the parent and specialist only.
-
+// M5 adds the specialist observations: written by a linked specialist, read-only for the parent, never shown to the child.
 // One child's task list plus the form to assign them a new task.
 // onAssigned tells the home screen, so the statistics card and "Tasks I've assigned" refresh too.
 function ChildTasks({ child, token, onAssigned }) {
@@ -43,7 +45,26 @@ function ChildSchedule({ child, user, token }) {
     </div>
   )
 }
-
+// One child's specialist observations (M5). A linked specialist adds and edits their
+// own entries; the parent only reads (FR-M5-01, FR-M5-04).
+function ChildEntries({ child, user, token, canAdd }) {
+  const [refreshKey, setRefreshKey] = useState(0)
+  return (
+    <div className="panel">
+      <h3>Specialist observations for {child.name}</h3>
+      <EntryList
+        key={refreshKey}
+        childId={child.id}
+        token={token}
+        userId={user.id}
+        canEdit={canAdd}
+      />
+      {canAdd && (
+        <EntryForm childId={child.id} token={token} onAdded={() => setRefreshKey((k) => k + 1)} />
+      )}
+    </div>
+  )
+}
 export function ParentHome({ user, token }) {
   const { children, loading, error } = useMyChildren(token)
   const [tasksVersion, setTasksVersion] = useState(0)
@@ -74,7 +95,10 @@ export function ParentHome({ user, token }) {
       {children.map((child) => (
         <ChildTasks key={child.id} child={child} token={token} onAssigned={tasksChanged} />
       ))}
-
+      <h2 className="section-title">Specialist observations</h2>
+      {children.map((child) => (
+        <ChildEntries key={child.id} child={child} user={user} token={token} />
+      ))}
       <h2 className="section-title">Tasks I've assigned</h2>
       <AssignedTasks key={tasksVersion} token={token} />
     </section>
@@ -122,7 +146,10 @@ export function SpecialistHome({ user, token }) {
       {children.map((child) => (
         <ChildTasks key={child.id} child={child} token={token} onAssigned={tasksChanged} />
       ))}
-
+      <h2 className="section-title">Observations</h2>
+      {children.map((child) => (
+        <ChildEntries key={child.id} child={child} user={user} token={token} canAdd />
+      ))}
       <h2 className="section-title">Tasks I've assigned</h2>
       <AssignedTasks key={tasksVersion} token={token} />
     </section>
