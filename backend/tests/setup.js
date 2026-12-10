@@ -4,3 +4,5 @@
 process.env.DB_PATH = ':memory:'
 process.env.JWT_SECRET = 'test-secret'
 process.env.AI_MODE = 'mock'
+// Uploaded documents (M6) go to a temporary folder, never to backend/uploads/.
+process.env.UPLOAD_DIR = `${process.env.TMPDIR || '/tmp'}/childconnect-uploads-${process.pid}`
