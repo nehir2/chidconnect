@@ -118,30 +118,31 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 
 ## PMP-5. Progress Review: Final (v1.0)
 
-**Status date:** 07.12.2026. This review is updated when Release v1.0 is tagged (planned 20.12.2026).
+**Status date:** 11.12.2026 – end of Sprint 3. All eight modules are implemented and Release v0.2 is published; Release v1.0 is planned for 17.12.2026.
 
 **Jira board screenshot:**
 
-![Jira board – Sprint 3, 07.12.2026](img/jira-sprint-3.png)
-
-_The screenshot is replaced with the board at Release v1.0 when v1.0 is tagged._
+![Jira timeline – epics and sprints, 11.12.2026](img/jira-final.png)
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
-| M1 – Login and roles | Done, with an end-to-end test | Done |
-| M2 – Linking specialists | Done, with an end-to-end test | Done |
-| M3 – Weekly schedule | Done, with an end-to-end test | Done |
-| M4 – Tasks | Done, with an end-to-end test | Implementation done; end-to-end test (Flow 1) in Sprint 3 |
-| M5 – Specialist entries | Done, with an end-to-end test | Not started (Sprint 3) |
-| M6 – Documents | Done, with an end-to-end test | Not started (Sprint 3) |
-| M7 – Weekly statistics | Done, with an end-to-end test | Done |
-| M8 – Role-based AI summary | Done, with an end-to-end test (Flow 3) | In progress (Sprint 3) |
-| SRS and DESIGN (documents) | Final versions | In progress (Sprint 3) |
-| Releases | v0.0, v0.1, v0.2, v1.0 | v0.0 (03.11.2026) and v0.1 (22.11.2026) done; v0.2 planned 13.12.2026, v1.0 planned 20.12.2026 |
+| M1 – Login and roles | Done, with an end-to-end test | Done: login, role routing, logout; end-to-end tests in `auth.spec.js` |
+| M2 – Linking specialists | Done, with an end-to-end test | Done: link, unlink, linked-access check; end-to-end test for Flow 2 in `linking.spec.js` |
+| M3 – Weekly schedule | Done, with an end-to-end test | Done: events API and weekly page; end-to-end tests in `weekly-schedule.spec.js` |
+| M4 – Tasks | Done, with an end-to-end test | Done: assign, complete, status lists; end-to-end test for Flow 1 in `tasks.spec.js` |
+| M5 – Specialist entries | Done, with an end-to-end test | Done in Sprint 3 (SCRUM-63 to SCRUM-65): entries API and page; end-to-end test in `entries.spec.js` |
+| M6 – Documents | Done, with an end-to-end test | Done in Sprint 3 (SCRUM-66 to SCRUM-68): upload, list, download; end-to-end tests in `documents.spec.js` |
+| M7 – Weekly statistics | Done, with an end-to-end test | Done: weekly rate in total and per area, refresh after a new task; end-to-end tests in `stats.spec.js` |
+| M8 – Role-based AI summary | Done, with an end-to-end test (Flow 3) | Done in Sprint 3 (SCRUM-71 to SCRUM-74): Gemini summary for parent and specialist, AI label, source links; end-to-end test for Flow 3 in `ai-summary.spec.js`. In progress in Sprint 4: adding specialist entries (M5) to the summary |
+| SRS and DESIGN (documents) | Final versions | Done: SRS final with traceability (SCRUM-69), SDD final (SCRUM-75) |
+| Releases | v0.0, v0.1, v0.2, v1.0 | v0.0 (03.11.2026), v0.1 (22.11.2026) and v0.2 (11.12.2026) done; v1.0 planned 17.12.2026 |
+
+**Quality at this point:** 122 backend tests (Jest + Supertest) with 85.0% branch coverage (the CI gate is 60%), and Playwright end-to-end tests for every module M1–M8 and for the three critical flows. All three CI checks pass on main.
 
 **Changes to the plan (if any):**
 
-- The plan for Sprint 4 (14.12 – 20.12.2026) is fixes, an end-to-end test for each of M1–M8, Release v1.0 and the final peer review. The final evaluation is on 21.12.2026 in the lab.
+- Sprint 3 met its goal and closed early, on 11.12.2026: 19 of its 20 tasks are done, and this review moved to Sprint 4.
+- Sprint 4 (12.12 – 20.12.2026) covers the specialist entries in the AI summary, Release v1.0, the demo video, the final report, the final presentation and the final peer review. The final evaluation is on 21.12.2026 in the lab.
 
 ---
 
