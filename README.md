@@ -4,7 +4,7 @@ AI-assisted child development platform – SENG 383 Software Project III, Çanka
 
 Parents and specialists (teachers, psychologists, doctors, coaches) share one weekly schedule, task list and record of a child's progress. A role-based AI summary supports their decisions but never makes them.
 
-**Current release:** [v0.1](https://github.com/nehir2/chidconnect/releases) – accounts and roles, specialist linking, weekly schedule, tasks and weekly statistics.
+**Current release:** [v0.2](https://github.com/nehir2/chidconnect/releases) – all eight modules M1–M8, with an end-to-end test for each module and for the three critical flows.
 
 ## Modules
 
@@ -15,9 +15,9 @@ Parents and specialists (teachers, psychologists, doctors, coaches) share one we
 | M3 – Weekly schedule | Parents and linked specialists add, edit and delete events; the child sees the week read-only | Nehir Arseven | Done |
 | M4 – Tasks | Parents and specialists assign tasks; the child marks them done; the assigner sees each status | Yiğit Zümbüloğlu | Done |
 | M5 – Specialist entries | A linked specialist adds, edits and lists dated observations about the child; the parent reads them; the child never sees them | Nehir Arseven | Done |
-| M6 – Documents | Reports and forms uploaded to the child's profile | Nehir Arseven | In progress |
+| M6 – Documents | Parents and linked specialists upload, list and download PDF or image files for the child; other file types are rejected; the child never sees them | Nehir Arseven | Done |
 | M7 – Weekly statistics | Completion rate in total and per development area; parent and specialists only | Sıla Yıldız | Done |
-| M8 – Role-based AI summary | Weekly summary written for the parent or the specialist by the Gemini API, labelled AI-generated, with links to its source records; no diagnosis or treatment | Yiğit Zümbüloğlu | Done (events and tasks; M5 entries join once M5 is done) |
+| M8 – Role-based AI summary | Weekly summary written for the parent or the specialist by the Gemini API, labelled AI-generated, with links to its source records; no diagnosis or treatment | Yiğit Zümbüloğlu | Done (uses events and tasks; specialist entries to be added) |
 
 ## Tech stack
 
@@ -88,7 +88,7 @@ cd backend
 npm test
 ```
 
-`npm test` also measures code coverage of `backend/src` and prints a table; the HTML report is written to `backend/coverage/lcov-report/index.html`. **Branch coverage is 84.5%** (09.12.2026). The run fails if branch coverage drops below **60%**, the v1.0 requirement, so CI checks it on every pull request.
+`npm test` also measures code coverage of `backend/src` and prints a table; the HTML report is written to `backend/coverage/lcov-report/index.html`. **Branch coverage is 85.0%** (11.12.2026, 122 backend tests). The run fails if branch coverage drops below **60%**, the v1.0 requirement, so CI checks it on every pull request.
 
 **End-to-end (Playwright)** – starts the seeded backend and the frontend by itself:
 
@@ -107,7 +107,8 @@ Playwright starts the backend with `AI_MODE=mock`. Locally it reuses a backend t
 | `frontend/e2e/weekly-schedule.spec.js` | M3: add an event, time validation, child's read-only week |
 | `frontend/e2e/tasks.spec.js` | M4: Flow 1 – specialist assigns a task, child marks it done, specialist sees "done"; parent sees all tasks; child cannot assign |
 | `frontend/e2e/entries.spec.js` | M5: a specialist adds an observation and can edit it, the parent reads it read-only, the child sees nothing |
-| `frontend/e2e/stats.spec.js` | M7: who sees the statistics, empty week, rate goes up when the child completes a task |
+| `frontend/e2e/documents.spec.js` | M6: a parent uploads a PDF and downloads it, a linked specialist sees it; another file type is rejected; the child has no documents section |
+| `frontend/e2e/stats.spec.js` | M7: who sees the statistics, empty week, rate goes up when the child completes a task, refresh after assigning a task |
 | `frontend/e2e/ai-summary.spec.js` | M8: "AI-generated" summary with source links for the parent and the specialist, no card for the child, error message when the summary is unavailable |
 
 GitHub Actions runs the backend tests, the frontend build and the end-to-end tests on every pull request (`.github/workflows/ci.yml`).
@@ -129,7 +130,7 @@ docs/             SRS, SDD, PMP, meeting notes and UI mock-ups
 
 - Jira (Scrum, one epic per module) for planning; each change is a pull request that is reviewed before merging.
 - Commit and pull request titles start with the Jira key, e.g. `SCRUM-44 Add specialist linking`.
-- Releases are tagged on GitHub: v0.0 (walking skeleton), v0.1 (mid-term).
+- Releases are tagged on GitHub: v0.0 (walking skeleton), v0.1 (mid-term, M1–M4), v0.2 (M1–M8).
 
 ## Documents
 
