@@ -17,7 +17,7 @@ Parents and specialists (teachers, psychologists, doctors, coaches) share one we
 | M5 – Specialist entries | A linked specialist adds, edits and lists dated observations about the child; the parent reads them; the child never sees them | Nehir Arseven | Done |
 | M6 – Documents | Parents and linked specialists upload, list and download PDF or image files for the child; other file types are rejected; the child never sees them | Nehir Arseven | Done |
 | M7 – Weekly statistics | Completion rate in total and per development area; parent and specialists only | Sıla Yıldız | Done |
-| M8 – Role-based AI summary | Weekly summary written for the parent or the specialist by the Gemini API, labelled AI-generated, with links to its source records; no diagnosis or treatment | Yiğit Zümbüloğlu | Done (uses events and tasks; specialist entries to be added) |
+| M8 – Role-based AI summary | Weekly summary written for the parent or the specialist by the Gemini API, built from the week's events, tasks and specialist observations, labelled AI-generated, with links to its source records; no diagnosis or treatment | Yiğit Zümbüloğlu | Done |
 
 ## Tech stack
 
@@ -109,7 +109,7 @@ Playwright starts the backend with `AI_MODE=mock`. Locally it reuses a backend t
 | `frontend/e2e/entries.spec.js` | M5: a specialist adds an observation and can edit it, the parent reads it read-only, the child sees nothing |
 | `frontend/e2e/documents.spec.js` | M6: a parent uploads a PDF and downloads it, a linked specialist sees it; another file type is rejected; the child has no documents section |
 | `frontend/e2e/stats.spec.js` | M7: who sees the statistics, empty week, rate goes up when the child completes a task, refresh after assigning a task |
-| `frontend/e2e/ai-summary.spec.js` | M8: "AI-generated" summary with source links for the parent and the specialist, no card for the child, error message when the summary is unavailable |
+| `frontend/e2e/ai-summary.spec.js` | M8: "AI-generated" summary with source links for the parent and the specialist, a specialist observation of the week linked as a source, no card for the child, error message when the summary is unavailable |
 
 GitHub Actions runs the backend tests, the frontend build and the end-to-end tests on every pull request (`.github/workflows/ci.yml`).
 

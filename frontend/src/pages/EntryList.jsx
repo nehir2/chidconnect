@@ -4,7 +4,8 @@ import { apiFetch } from '../api.js'
 const byDate = (a, b) => a.entry_date.localeCompare(b.entry_date) || a.id - b.id
 
 // One observation. The author gets an Edit button (FR-M5-02, FR-M5-03);
-// an entry that was changed shows an "edited" mark.
+// an entry that was changed shows an "edited" mark. The id="entry-<id>" is the
+// target of the AI summary's source links (FR-M8-04).
 function EntryRow({ entry, token, canEdit, onSaved }) {
   const [editing, setEditing] = useState(false)
   const [date, setDate] = useState(entry.entry_date)
@@ -40,7 +41,7 @@ function EntryRow({ entry, token, canEdit, onSaved }) {
 
   if (editing) {
     return (
-      <li className="panel" data-testid="entry-item">
+      <li id={`entry-${entry.id}`} className="panel" data-testid="entry-item">
         <form className="inline-form" onSubmit={handleSave}>
           <label>
             Change date
@@ -67,7 +68,7 @@ function EntryRow({ entry, token, canEdit, onSaved }) {
   }
 
   return (
-    <li className="list-row panel" data-testid="entry-item">
+    <li id={`entry-${entry.id}`} className="list-row panel" data-testid="entry-item">
       <div>
         <strong>{entry.entry_date}</strong> <span className="muted">· {entry.author_name}</span>
         {entry.edited_at && <span className="muted"> · edited</span>}

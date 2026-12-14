@@ -409,9 +409,10 @@
   color: var(--accent);
 }
 
-/* A source link from the AI summary jumps to its task or event and highlights it. */
+/* A source link from the AI summary jumps to its task, event or observation and highlights it. */
 .task-card:target,
-.event:target {
+.event:target,
+[data-testid='entry-item']:target {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   scroll-margin-top: 24px;

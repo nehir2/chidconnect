@@ -51,7 +51,8 @@ export function buildPrompt(role, records) {
 function mockSummary(role, records) {
   const count = (type) => records.filter((r) => r.type === type).length
   return (
-    `[Mock summary for the ${role}] This week has ${count('event')} event(s) and ${count('task')} task(s). ` +
+    `[Mock summary for the ${role}] This week has ${count('event')} event(s), ${count('task')} task(s) ` +
+    `and ${count('entry')} specialist observation(s). ` +
     'This text comes from the mock AI mode, not from a real model.'
   )
 }

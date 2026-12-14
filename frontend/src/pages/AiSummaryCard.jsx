@@ -25,11 +25,12 @@ function formatDay(value) {
   return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 }
 
-const SOURCE_LABELS = { event: 'Event', task: 'Task' }
+const SOURCE_LABELS = { event: 'Event', task: 'Task', entry: 'Observation' }
 
 // M8: AI summary of one child's week for the parent or a linked specialist (FR-M8-01).
 // The server writes it for the viewer's role (FR-M8-02); the card shows the "AI-generated"
-// label (FR-M8-04), links every source record (FR-M8-03) and explains when it is unavailable
+// label (FR-M8-04), links every source record (FR-M8-03): an event in WeeklySchedule, a task in
+// TaskList or a specialist observation in EntryList; and it explains when it is unavailable
 // (FR-M8-07). It is generated only on request, so opening the page never uses model quota.
 function AiSummaryCard({ child, token }) {
   const [weekStart, setWeekStart] = useState(() => mondayOf(toISO(new Date())))
