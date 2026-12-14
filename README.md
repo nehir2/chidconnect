@@ -4,7 +4,7 @@ AI-assisted child development platform – SENG 383 Software Project III, Çanka
 
 Parents and specialists (teachers, psychologists, doctors, coaches) share one weekly schedule, task list and record of a child's progress. A role-based AI summary supports their decisions but never makes them.
 
-**Current release:** [v0.2](https://github.com/nehir2/chidconnect/releases) – all eight modules M1–M8, with an end-to-end test for each module and for the three critical flows.
+**Current release:** [v1.0](https://github.com/nehir2/chidconnect/releases) – the final release: all eight modules M1–M8, an end-to-end test for each module and for the three critical flows, branch coverage above 60%.
 
 ## Modules
 
@@ -88,7 +88,7 @@ cd backend
 npm test
 ```
 
-`npm test` also measures code coverage of `backend/src` and prints a table; the HTML report is written to `backend/coverage/lcov-report/index.html`. **Branch coverage is 85.0%** (11.12.2026, 122 backend tests). The run fails if branch coverage drops below **60%**, the v1.0 requirement, so CI checks it on every pull request.
+`npm test` also measures code coverage of `backend/src` and prints a table; the HTML report is written to `backend/coverage/lcov-report/index.html`. **Branch coverage is 85.3%** (14.12.2026, 126 backend tests). The run fails if branch coverage drops below **60%**, the v1.0 requirement, so CI checks it on every pull request.
 
 **End-to-end (Playwright)** – starts the seeded backend and the frontend by itself:
 
@@ -130,7 +130,7 @@ docs/             SRS, SDD, PMP, meeting notes and UI mock-ups
 
 - Jira (Scrum, one epic per module) for planning; each change is a pull request that is reviewed before merging.
 - Commit and pull request titles start with the Jira key, e.g. `SCRUM-44 Add specialist linking`.
-- Releases are tagged on GitHub: v0.0 (walking skeleton), v0.1 (mid-term, M1–M4), v0.2 (M1–M8).
+- Releases are tagged on GitHub: v0.0 (walking skeleton), v0.1 (mid-term, M1–M4), v0.2 (M1–M8), v1.0 (final).
 
 ## Documents
 
