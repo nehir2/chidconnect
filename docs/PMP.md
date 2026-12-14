@@ -118,7 +118,7 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 
 ## PMP-5. Progress Review: Final (v1.0)
 
-**Status date:** 11.12.2026 – end of Sprint 3. All eight modules are implemented and Release v0.2 is published; Release v1.0 is planned for 17.12.2026.
+**Status date:** 11.12.2026 – end of Sprint 3. All eight modules are implemented and Release v0.2 is published. Release v1.0 was tagged on 14.12.2026.
 
 **Jira board screenshot:**
 
@@ -133,9 +133,9 @@ Number of tasks is the count in Jira on 2026-11-03. The development tasks of M1�
 | M5 – Specialist entries | Done, with an end-to-end test | Done in Sprint 3 (SCRUM-63 to SCRUM-65): entries API and page; end-to-end test in `entries.spec.js` |
 | M6 – Documents | Done, with an end-to-end test | Done in Sprint 3 (SCRUM-66 to SCRUM-68): upload, list, download; end-to-end tests in `documents.spec.js` |
 | M7 – Weekly statistics | Done, with an end-to-end test | Done: weekly rate in total and per area, refresh after a new task; end-to-end tests in `stats.spec.js` |
-| M8 – Role-based AI summary | Done, with an end-to-end test (Flow 3) | Done in Sprint 3 (SCRUM-71 to SCRUM-74): Gemini summary for parent and specialist, AI label, source links; end-to-end test for Flow 3 in `ai-summary.spec.js`. In progress in Sprint 4: adding specialist entries (M5) to the summary |
+| M8 – Role-based AI summary | Done, with an end-to-end test (Flow 3) | Done in Sprint 3 (SCRUM-71 to SCRUM-74): Gemini summary for parent and specialist, AI label, source links; end-to-end test for Flow 3 in `ai-summary.spec.js`. Specialist entries (M5) added to the summary in Sprint 4 (SCRUM-78) |
 | SRS and DESIGN (documents) | Final versions | Done: SRS final with traceability (SCRUM-69), SDD final (SCRUM-75) |
-| Releases | v0.0, v0.1, v0.2, v1.0 | v0.0 (03.11.2026), v0.1 (22.11.2026) and v0.2 (11.12.2026) done; v1.0 planned 17.12.2026 |
+| Releases | v0.0, v0.1, v0.2, v1.0 | v0.0 (03.11.2026), v0.1 (22.11.2026), v0.2 (11.12.2026) and v1.0 (14.12.2026) done |
 
 **Quality at this point:** 122 backend tests (Jest + Supertest) with 85.0% branch coverage (the CI gate is 60%), and Playwright end-to-end tests for every module M1–M8 and for the three critical flows. All three CI checks pass on main.
 
