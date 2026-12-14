@@ -2,7 +2,7 @@
 
 **Team name:** ChildConnect
 **Version:** ☐ First version (draft) ☒ Final (Week 10)
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-14
 
 ---
 
@@ -147,7 +147,7 @@ Priority: **Must** (required for v1.0) / **Should** (planned) / **Could** (if ti
 |---|---|---|
 | Flow 1: Specialist assigns a task, child completes it | FR-M4-01, FR-M4-05, FR-M4-06, FR-M2-06 | **Given** a specialist linked to a child is logged in, **When** the specialist assigns the task "Read for 20 minutes" and the child logs in and marks it as done, **Then** the specialist sees the task with status "done". |
 | Flow 2: Parent unlinks a specialist | FR-M2-04, FR-M2-05, FR-M2-06 | **Given** a specialist linked to a child is logged in, **When** the parent unlinks the specialist, **Then** the child no longer appears in the specialist's list and the specialist's next request about the child returns 403. |
-| Flow 3: Parent gets the weekly AI summary | FR-M8-01, FR-M8-03, FR-M8-04, FR-M8-06 | **Given** a week with records (events and tasks; specialist observations once M5 exists) and the AI module in mock mode, **When** the parent requests the weekly summary, **Then** a summary labelled "AI-generated" is shown with links to its source records. |
+| Flow 3: Parent gets the weekly AI summary | FR-M8-01, FR-M8-03, FR-M8-04, FR-M8-06 | **Given** a week with records (events, tasks and specialist observations) and the AI module in mock mode, **When** the parent requests the weekly summary, **Then** a summary labelled "AI-generated" is shown with links to its source records. |
 
 ---
 
@@ -228,7 +228,7 @@ Each requirement is traced to the code that implements it and to the tests that 
 | FR-M7-05 | `routes/stats.js`, `WeeklyStatsCard.jsx` | `stats.test.js`, `stats.spec.js` |
 | FR-M8-01 | `routes/ai.js` (`GET /api/children/:id/ai-summary`), `AiSummaryCard.jsx` | `ai-summary.test.js`, `ai-summary.spec.js` |
 | FR-M8-02 | `ai.js` (`buildPrompt`) | `ai.test.js`, `ai-summary.test.js` |
-| FR-M8-03 | `summary.js`, `routes/ai.js` | `ai-summary.test.js` (only the week's records, 403 for others) |
+| FR-M8-03 | `summary.js`, `routes/ai.js` | `ai-summary.test.js` (only this child's events, tasks and observations of the week reach the model; 403 for others) |
 | FR-M8-04 | `ai.js`, `AiSummaryCard.jsx` | `ai.test.js`, `ai-summary.spec.js` |
 | FR-M8-05 | `ai.js` (prompt rules) | `ai.test.js`, `ai-summary.spec.js` |
 | FR-M8-06 | `ai.js` (mock mode, `AI_MODE`) | `ai.test.js`; the test setup and CI use mock mode |
@@ -250,3 +250,4 @@ Each requirement is traced to the code that implements it and to the tests that 
 | 2026-12-07 | C-2 decided: the AI provider is the Google Gemini API (free tier through Google AI Studio, plain REST call, no extra SDK); the key is read from `AI_API_KEY` in the gitignored `backend/.env` (FR-M8-08), and tests and CI keep `AI_MODE=mock` (FR-M8-06). `GET /api/children/:id/ai-summary` added (FR-M8-01): it summarises the selected week's events (M3) and tasks (M4) for the parent or a linked specialist only (FR-M8-03), and returns 503 without a configured provider or 502 when the provider fails, while the rest of the API keeps working (FR-M8-07). M5 specialist entries do not exist yet; they join the summary when M5 adds them. Summary card added to the parent and specialist screens; Flow 1 and Flow 3 now have Playwright end-to-end tests. FR-M4-xx and FR-M8-xx re-checked: each is testable and has a priority. | Yiğit Zümbüloğlu |
 | 2026-12-09 | M5 fully implemented: `specialist_entries` table; `GET` and `POST /api/children/:id/entries` and `PUT /api/entries/:id`, all behind login, a specialist must be linked to the child and only the author can edit (FR-M5-01 … FR-M5-04); the child gets 403 (FR-M5-05). Entries section added to the parent (read-only) and specialist (add and edit) screens, with 16 Jest + Supertest tests and one Playwright end-to-end test. FR-M5-xx re-checked: each is testable and has a priority. | Nehir Arseven |
 | 2026-12-11 | SRS marked Final. M6 implemented: `documents` table and `GET` and `POST /api/children/:id/documents`, `GET /api/documents/:id/download`, all behind login and the specialist–child link check (FR-M6-01 … FR-M6-05); files are read from the request body, their type is decided from the file's first bytes and files above 10 MB are refused with 413. Documents section added to the parent and specialist screens, with 19 Jest + Supertest tests and 3 Playwright end-to-end tests. FR-M6-04 reworded from "view and download" to "download" to match the screen, which offers a download button only. Use case diagram (section 5) and traceability section (section 6) added; the change log became section 7. M1–M8 are all implemented; every requirement is traced to its code and tests. | Nehir Arseven |
+| 2026-12-14 | FR-M8-01 and FR-M8-03 completed for M5: the AI summary now also uses the specialist observations dated in the selected week (`summary.js`), each shown as a source record that links to the observation (FR-M8-04). Flow 3 and the FR-M8-03 trace row updated; Jest tests check that only this child's records of that week reach the model. | Yiğit Zümbüloğlu |

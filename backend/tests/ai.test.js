@@ -67,6 +67,14 @@ describe('mock mode (FR-M8-04, FR-M8-06)', () => {
     ])
   })
 
+  test('counts the events, tasks and specialist observations it got (M5 entries included)', async () => {
+    const observation = { type: 'entry', id: 9, date: '2026-12-09', title: 'Used two-word phrases', details: 'observation by Spec' }
+    const res = await generateWeeklySummary({ role: 'specialist', records: [...records, observation] })
+
+    expect(res.text).toContain('1 event(s), 1 task(s) and 1 specialist observation(s)')
+    expect(res.sources).toContainEqual({ type: 'entry', id: 9, date: '2026-12-09', title: 'Used two-word phrases' })
+  })
+
   test('a week without records is answered without any model, even in Gemini mode', async () => {
     useGemini()
     const calls = fakeGemini(new Error('must not be called'))
